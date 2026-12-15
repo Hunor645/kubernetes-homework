@@ -1,0 +1,13 @@
+16:53:40  python-hpa   Deployment/python-backend   cpu: 1%/50%   2     5     2     94m
+16:53:55  python-hpa   Deployment/python-backend   cpu: 1%/50%   2     5     2     94m
+16:54:10  python-hpa   Deployment/python-backend   cpu: 1%/50%   2     5     2     94m
+16:54:25  python-hpa   Deployment/python-backend   cpu: 1%/50%   2     5     2     95m
+16:54:41  python-hpa   Deployment/python-backend   cpu: 297%/50%   2     5     2     95m
+16:54:56  python-hpa   Deployment/python-backend   cpu: 347%/50%   2     5     4     95m
+16:55:11  python-hpa   Deployment/python-backend   cpu: 355%/50%   2     5     5     95m
+16:55:26  python-hpa   Deployment/python-backend   cpu: 333%/50%   2     5     5     96m
+16:55:41  python-hpa   Deployment/python-backend   cpu: 354%/50%   2     5     5     96m
+16:55:57  python-hpa   Deployment/python-backend   cpu: 406%/50%   2     5     5     96m
+16:56:12  python-hpa   Deployment/python-backend   cpu: 340%/50%   2     5     5     97m
+16:56:27  python-hpa   Deployment/python-backend   cpu: 297%/50%   2     5     5     97m
+16:56:42  python-hpa   Deployment/python-backend   cpu: 394%/50%   2     5     5     97m
