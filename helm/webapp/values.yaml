@@ -1,0 +1,57 @@
+# Minden fontos beállítás itt van, a template-eket nem kell módosítani.
+# A namespace-t a telepítéskor adjuk meg (--namespace fxr1bi --create-namespace).
+
+python:
+  image:
+    repository: hunor645/python-homework
+    tag: "1.0"                 # ez kerül az APP_VERSION változóba is
+    pullPolicy: IfNotPresent
+  replicas: 2                  # kezdő érték, utána a HPA vezérli
+  containerPort: 5000
+  service:
+    port: 8081                 # RandomPort-1 (ClusterIP)
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "256Mi"
+
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 50
+
+nginx:
+  image:
+    repository: nginx          # hivatalos image
+    tag: "1.27"
+  replicas: 1
+  service:
+    type: NodePort
+    port: 80
+    nodePort: 31237            # RandomPort-2
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "250m"
+      memory: "128Mi"
+
+loadGenerator:
+  replicas: 1                  # 0 = a load generator leállítása
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "128Mi"
+  config:
+    backendUrl: ""
+    requestInterval: 5
+    computeDuration: 5
+    concurrentRequests: 3

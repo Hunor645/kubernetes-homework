@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kubernetes homework - FXR1BI</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; }
+    h1 { color: #326ce5; }
+    button { padding: 8px 16px; margin: 4px 4px 4px 0; cursor: pointer; }
+    input { width: 60px; padding: 6px; }
+    pre { background: #f4f4f4; padding: 12px; border-radius: 6px; min-height: 60px; white-space: pre-wrap; }
+    .version { color: #888; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>Kubernetes homework</h1>
+  <p>Two-tier web application: Nginx frontend + Python backend (FXR1BI)</p>
+  <p class="version">Frontend page version: 2 (updated through the ConfigMap, no image rebuild)</p>
+
+  <button onclick="callApi('/api/message')">Get message</button>
+  <button onclick="callApi('/api/info')">Get backend info</button>
+  <br>
+  <label>Seconds: <input id="seconds" type="number" value="3" min="0" max="15"></label>
+  <button onclick="callApi('/api/compute?seconds=' + document.getElementById('seconds').value)">Run CPU-intensive calculation</button>
+
+  <h3>Response</h3>
+  <pre id="output">Click a button...</pre>
+
+  <script>
+    async function callApi(path) {
+      const out = document.getElementById('output');
+      out.textContent = 'Loading ' + path + ' ...';
+      try {
+        const res = await fetch(path);
+        const data = await res.json();
+        out.textContent = 'GET ' + path + '  (HTTP ' + res.status + ')\n\n' + JSON.stringify(data, null, 2);
+      } catch (e) {
+        out.textContent = 'Error: ' + e;
+      }
+    }
+  </script>
+</body>
+</html>

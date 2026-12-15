@@ -1,0 +1,8 @@
+REVISION	UPDATED                 	STATUS    	CHART         	APP VERSION	DESCRIPTION     
+1       	Tue Dec 15 15:15:07 2026	superseded	fxr1bihw-1.0.0	1.0        	Install complete
+2       	Tue Dec 15 15:17:41 2026	deployed  	fxr1bihw-1.0.0	1.0        	Upgrade complete
+ConfigMap REQUEST_INTERVAL = 5
+NAME                                     READY   STATUS    RESTARTS   AGE
+python-load-generator-58c8c4c8d5-lr5q8   1/1     Running   0          43s
+2026-12-15 15:17:56,047 INFO Load generator: url=http://python-backend:8081 interval=5.0 duration=5.0 concurrency=3
+2026-12-15 15:17:56,047 INFO batch 1 start

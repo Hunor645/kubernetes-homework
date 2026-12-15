@@ -1,0 +1,10 @@
+release "webapp" uninstalled
+NAME                                         READY   STATUS        RESTARTS   AGE
+pod/python-load-generator-58c8c4c8d5-lr5q8   1/1     Terminating   0          77s
+
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      3m51s
+
+NAME     STATUS   AGE
+fxr1bi   Active   3m51s
+NAME	NAMESPACE	REVISION	UPDATED	STATUS	CHART	APP VERSION

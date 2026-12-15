@@ -1,0 +1,4 @@
+# A shell scriptek Linuxon futnak: mindig LF sorvég (CRLF-fel a bash hibát dob)
+*.sh text eol=lf
+*.yaml text eol=lf
+*.tpl text eol=lf

@@ -1,0 +1,12 @@
+NAME  	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART         	APP VERSION
+webapp	fxr1bi   	1       	2026-12-15 15:15:07.949486194 +0000 UTC	deployed	fxr1bihw-1.0.0	1.0        
+
+NAME: webapp
+LAST DEPLOYED: Tue Dec 15 15:15:07 2026
+NAMESPACE: fxr1bi
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+
+USER-SUPPLIED VALUES:
+null

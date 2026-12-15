@@ -1,0 +1,47 @@
+>> Helm: v3.16.3+gcfd0749
+==> Linting /home/kube/fxr1bi-hw/helm/webapp
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+>> A(z) 'webapp' release még nem létezik -> install
+NAME: webapp
+LAST DEPLOYED: Tue Dec 15 15:15:07 2026
+NAMESPACE: fxr1bi
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+
+NAME: webapp
+LAST DEPLOYED: Tue Dec 15 15:15:07 2026
+NAMESPACE: fxr1bi
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+
+NAME                                         READY   STATUS    RESTARTS   AGE
+pod/nginx-frontend-845b5c879b-dj7p8          1/1     Running   0          12s
+pod/python-backend-5ff756c77b-bhhvw          1/1     Running   0          12s
+pod/python-backend-5ff756c77b-xldzg          1/1     Running   0          12s
+pod/python-load-generator-5d7b868775-w4hp6   1/1     Running   0          12s
+
+NAME                     TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/nginx-frontend   NodePort    10.102.75.238    <none>        80:31237/TCP   13s
+service/python-backend   ClusterIP   10.101.204.182   <none>        8081/TCP       13s
+
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/nginx-frontend          1/1     1            1           12s
+deployment.apps/python-backend          2/2     2            2           12s
+deployment.apps/python-load-generator   1/1     1            1           12s
+
+NAME                                               DESIRED   CURRENT   READY   AGE
+replicaset.apps/nginx-frontend-845b5c879b          1         1         1       12s
+replicaset.apps/python-backend-5ff756c77b          2         2         2       12s
+replicaset.apps/python-load-generator-5d7b868775   1         1         1       12s
+
+NAME                                             REFERENCE                   TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/python-hpa   Deployment/python-backend   cpu: <unknown>/50%   2         5         0          12s
+
+NAME                              DATA   AGE
+configmap/kube-root-ca.crt        1      13s
+configmap/load-generator-config   4      13s
+configmap/nginx-config            2      13s

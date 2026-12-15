@@ -1,0 +1,50 @@
+>> Helm: v3.16.3+gcfd0749
+==> Linting /home/kube/fxr1bi-hw/helm/webapp
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+>> A(z) 'webapp' release már létezik a(z) 'fxr1bi' namespace-ben -> upgrade
+Release "webapp" has been upgraded. Happy Helming!
+NAME: webapp
+LAST DEPLOYED: Tue Dec 15 15:17:41 2026
+NAMESPACE: fxr1bi
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+
+NAME: webapp
+LAST DEPLOYED: Tue Dec 15 15:17:41 2026
+NAMESPACE: fxr1bi
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+
+NAME                                         READY   STATUS        RESTARTS   AGE
+pod/nginx-frontend-845b5c879b-dj7p8          1/1     Running       0          2m42s
+pod/python-backend-5ff756c77b-p47zd          1/1     Running       0          116s
+pod/python-backend-5ff756c77b-xldzg          1/1     Running       0          2m42s
+pod/python-load-generator-58c8c4c8d5-lr5q8   1/1     Running       0          9s
+pod/python-load-generator-5d7b868775-w4hp6   1/1     Terminating   0          2m42s
+
+NAME                     TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/nginx-frontend   NodePort    10.102.75.238    <none>        80:31237/TCP   2m43s
+service/python-backend   ClusterIP   10.101.204.182   <none>        8081/TCP       2m43s
+
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/nginx-frontend          1/1     1            1           2m42s
+deployment.apps/python-backend          2/2     2            2           2m42s
+deployment.apps/python-load-generator   1/1     1            1           2m42s
+
+NAME                                               DESIRED   CURRENT   READY   AGE
+replicaset.apps/nginx-frontend-845b5c879b          1         1         1       2m42s
+replicaset.apps/python-backend-5ff756c77b          2         2         2       2m42s
+replicaset.apps/python-load-generator-58c8c4c8d5   1         1         1       9s
+replicaset.apps/python-load-generator-5d7b868775   0         0         0       2m42s
+
+NAME                                             REFERENCE                   TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/python-hpa   Deployment/python-backend   cpu: 192%/50%   2         5         5          2m42s
+
+NAME                              DATA   AGE
+configmap/kube-root-ca.crt        1      2m43s
+configmap/load-generator-config   4      2m43s
+configmap/nginx-config            2      2m43s

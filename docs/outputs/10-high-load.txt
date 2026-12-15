@@ -1,0 +1,19 @@
+Tue Dec 15 14:01:13 UTC 2026
+NAME         REFERENCE                   TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 323%/50%   2         5         5          23m
+NAME                                     CPU(cores)   MEMORY(bytes)   
+nginx-frontend-7977fdbc78-trvgk          1m           7Mi             
+python-backend-5ff756c77b-6m7df          1m           38Mi            
+python-backend-5ff756c77b-dfmhg          411m         38Mi            
+python-backend-5ff756c77b-sxrj9          404m         38Mi            
+python-backend-5ff756c77b-tl69v          393m         38Mi            
+python-backend-5ff756c77b-xxt6w          472m         38Mi            
+python-load-generator-5897955797-pt29g   2m           30Mi            
+NAME                                     READY   STATUS    RESTARTS   AGE     IP             NODE     NOMINATED NODE   READINESS GATES
+nginx-frontend-7977fdbc78-trvgk          1/1     Running   0          23m     10.244.1.178   node-1   <none>           <none>
+python-backend-5ff756c77b-6m7df          1/1     Running   0          98s     10.244.2.100   node-2   <none>           <none>
+python-backend-5ff756c77b-dfmhg          1/1     Running   0          98s     10.244.2.101   node-2   <none>           <none>
+python-backend-5ff756c77b-sxrj9          1/1     Running   0          23m     10.244.1.174   node-1   <none>           <none>
+python-backend-5ff756c77b-tl69v          1/1     Running   0          8m27s   10.244.4.247   node-4   <none>           <none>
+python-backend-5ff756c77b-xxt6w          1/1     Running   0          23m     10.244.3.163   node-3   <none>           <none>
+python-load-generator-5897955797-pt29g   1/1     Running   0          2m12s   10.244.2.99    node-2   <none>           <none>

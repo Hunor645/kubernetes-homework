@@ -1,0 +1,1 @@
+{"calculation":"prime numbers","execution_time":3.0,"hostname":"python-backend-5ff756c77b-sxrj9","result":26137}

@@ -1,0 +1,6 @@
+NAME     CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%   
+master   484m         12%    2141Mi          27%       
+node-1   6617m        82%    4239Mi          26%       
+node-2   3391m        84%    3079Mi          39%       
+node-3   5040m        63%    4228Mi          26%       
+node-4   3350m        83%    2917Mi          37%       

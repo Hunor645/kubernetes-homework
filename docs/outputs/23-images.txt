@@ -1,0 +1,5 @@
+NAME                                    IMAGE
+nginx-frontend-6c9db79b47-8xkff         nginx:1.27
+python-backend-d9458bb68-6lqtp          hunor645/python-homework:2.0
+python-backend-d9458bb68-vjhrc          hunor645/python-homework:2.0
+python-load-generator-ffff89bc7-bl287   hunor645/python-homework:1.0

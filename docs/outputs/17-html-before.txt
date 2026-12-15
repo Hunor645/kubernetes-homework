@@ -1,0 +1,2 @@
+    .version { color: #888; font-size: 0.9em; }
+  <p class="version">Frontend page version: 2 (updated through the ConfigMap, no image rebuild)</p>
