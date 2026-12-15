@@ -34,7 +34,7 @@ kubernetes-homework/
 ├── docs/screenshots/           Screenshots
 ├── deploy.sh                   Install-or-upgrade script (Helm)
 ├── README.md
-└── README.txt                  Fault-tolerance explanations (section 7.3)
+└── README.txt                  Fault-tolerance explanations (assignment part 7.3)
 ```
 
 ---
@@ -130,7 +130,7 @@ The `k8s/` directory contains the manifests used before Helm:
 | `load-generator-configmap.yaml` | ConfigMap `load-generator-config` |
 | `load-generator-deployment.yaml` | Deployment `python-load-generator`: same image, `APP_MODE=load-generator`, `envFrom` the ConfigMap, CPU 50m/200m, memory 64Mi/128Mi |
 
-> The files in `k8s/` reflect the state **after** the update experiment of section 8.2 (image `2.0`, HTML page version 2). The Helm chart starts again from image `1.0` as required.
+> The files in `k8s/` reflect the state **after** the update experiment of assignment part 8.2 (image `2.0`, HTML page version 2). The Helm chart starts again from image `1.0` as required.
 
 Deployment (on the jump host):
 
@@ -217,7 +217,7 @@ The HPA computes `desiredReplicas = ceil(currentReplicas × currentUtilization /
 | Experiment | What happened | Evidence |
 |---|---|---|
 | A – minimum replicas | Low load: `cpu: 15%/50%`, 2 replicas | [`07-low-load.txt`](docs/outputs/07-low-load.txt) |
-| B – scale up | Medium load: 2 → 3. High load: 3 → 4 → 5, and it stopped at 5 although the formula asked for more (`cpu: 323%/50%`, `REPLICAS 5`) | [`10-high-load.txt`](docs/outputs/10-high-load.txt), screenshot 04 |
+| B – scale up | Medium load: 2 → 3. High load: 3 → 4 → 5, and it stopped at 5 although the formula asked for more (`cpu: 323%/50%`, `REPLICAS 5`). Repeated with the Helm release, watched every 15 s: 2 replicas at `1%`, then `297%` → **4** replicas 15 s later → **5** replicas after another 15 s, and it stayed at 5 for the rest of the run at 297–406% | [`10-high-load.txt`](docs/outputs/10-high-load.txt), [`09b-hpa-scale-up-watch.txt`](docs/outputs/09b-hpa-scale-up-watch.txt), screenshots 04 and 04b |
 | C – scale down | After switching back to low load, the CPU dropped to a few percent within about a minute (`363% → 38% → 4%`) while the replica count stayed at 5 for the stabilization window, then went back to 2 | [`09-hpa-watch.txt`](docs/outputs/09-hpa-watch.txt), [`12-hpa-describe.txt`](docs/outputs/12-hpa-describe.txt), screenshots 05 and 06 |
 
 HPA events (`kubectl describe hpa python-hpa -n fxr1bi`):
@@ -281,17 +281,17 @@ The answers to the 7.3 questions are also in [`README.txt`](README.txt).
 - **Why deleting a Pod does not break the application:** Pods are disposable. The ReplicaSet notices the missing Pod and creates a new one. In the meantime the Service sends traffic only to the remaining ready Pods, and clients use the Service name rather than Pod IPs.
 - **HPA replica count when a Python Pod is deleted:** it does not change. The HPA sets `spec.replicas` of the Deployment based on CPU metrics; deleting a Pod does not modify that value, so the ReplicaSet simply restores the same number of Pods.
 
-## 9. Configuration and application updates
+## Configuration and application updates (assignment part 8)
 
 | Update | Steps | Result |
 |---|---|---|
-| **Nginx HTML (8.1)** | Changed `Frontend page version: 1` → `2` in the ConfigMap, `kubectl apply`, `kubectl rollout restart deployment/nginx-frontend` | The new page was served without rebuilding any image ([`17-html-before.txt`](docs/outputs/17-html-before.txt), [`18-html-after.txt`](docs/outputs/18-html-after.txt), screenshot 01) |
+| **Nginx HTML (8.1)** | Changed `Frontend page version: 1` → `2` in the ConfigMap, `kubectl apply`, `kubectl rollout restart deployment/nginx-frontend` | The new page was served without rebuilding any image. Before: version 1 ([`01-frontend.txt`](docs/outputs/01-frontend.txt), screenshot 02). After: version 2 ([`18-html-after.txt`](docs/outputs/18-html-after.txt), screenshot 01). `17-html-before.txt` also shows version 2, because the commands were run a second time and the file was overwritten |
 | **Python 1.0 → 2.0 (8.2)** | Changed the `/api/message` text, built and pushed `hunor645/python-homework:2.0`, changed the image tag and `APP_VERSION` in the Deployment, `kubectl apply` | Rolling update: each new Pod became `1/1` before an old one was terminated (`maxUnavailable: 0`). During 40 one-per-second requests, `1.0` and `2.0` answers were mixed and none failed. The ReplicaSet changed from `5ff756c77b` to `d9458bb68`, the rollout history shows revisions 1 and 2, and `/api/message` returns `Hello from Python 2.0!` ([`19`](docs/outputs/19-rolling-pods.txt)–[`22`](docs/outputs/22-message-v2.txt)) |
 | **Load-generator config (8.3)** | `kubectl patch configmap load-generator-config ...`, `kubectl rollout restart deployment/python-load-generator` | The new values appeared in the first log line of the new Pod, and the CPU usage and HPA replica count changed accordingly (section 5) |
 
 About the ConfigMap mount: ConfigMap volumes without `subPath` are refreshed by the kubelet in running Pods within about a minute, so the HTML file would eventually change by itself. Nginx reads its configuration only at startup, though. The restart makes both changes effective immediately.
 
-## 10. Helm
+## 9. Helm
 
 ### Chart
 
@@ -343,7 +343,7 @@ helm upgrade webapp ./helm/webapp -n fxr1bi --reuse-values --set python.image.ta
 helm rollback webapp 1 -n fxr1bi
 ```
 
-## 11. Test results
+## 10. Test results
 
 | # | Test | Expected | Result | Evidence |
 |---|---|---|---|---|
@@ -354,11 +354,11 @@ helm rollback webapp 1 -n fxr1bi
 | 5 | Backend replicas | At least 2 | ✅ 2 endpoints behind the Service | [`05-endpoints.txt`](docs/outputs/05-endpoints.txt) |
 | 6 | Resource metrics | CPU and memory available | ✅ | [`06-top-idle.txt`](docs/outputs/06-top-idle.txt), [`11-top-nodes.txt`](docs/outputs/11-top-nodes.txt) |
 | 7 | Increase load | CPU rises | ✅ 1m → 52–69m → 393–472m | [`07`](docs/outputs/07-low-load.txt), [`08`](docs/outputs/08-medium-load.txt), [`10`](docs/outputs/10-high-load.txt), screenshot 04 |
-| 8 | HPA scale up | Up to 5 | ✅ 2 → 3 → 4 → 5, not above 5 | [`10`](docs/outputs/10-high-load.txt), [`12`](docs/outputs/12-hpa-describe.txt), screenshot 04 |
+| 8 | HPA scale up | Up to 5 | ✅ 2 → 3 → 4 → 5 (and 2 → 4 → 5 in 30 s with the Helm release), not above 5 | [`09b`](docs/outputs/09b-hpa-scale-up-watch.txt), [`10`](docs/outputs/10-high-load.txt), [`12`](docs/outputs/12-hpa-describe.txt), screenshots 04 and 04b |
 | 9 | Reduce load | Back to 2 | ✅ `New size: 2; reason: All metrics below target` | [`09`](docs/outputs/09-hpa-watch.txt), [`12`](docs/outputs/12-hpa-describe.txt), screenshots 05 and 06 |
 | 10 | Delete a Python Pod | Replacement created | ✅ about 11 s, 0 of 15 requests failed | [`13`](docs/outputs/13-python-recovery.txt), [`14`](docs/outputs/14-python-during-delete.txt), screenshots 07 and 08 |
 | 11 | Delete the Nginx Pod | Replacement created | ✅ about 4 s gap (single replica) | [`15`](docs/outputs/15-nginx-recovery.txt), [`16`](docs/outputs/16-nginx-during-delete.txt), screenshot 09 |
-| 12 | Change a ConfigMap | New configuration effective | ✅ HTML version 2; load-generator values in the logs | [`17`](docs/outputs/17-html-before.txt), [`18`](docs/outputs/18-html-after.txt), [`29`](docs/outputs/29-helm-upgrade-check.txt) |
+| 12 | Change a ConfigMap | New configuration effective | ✅ HTML version 1 → 2; load-generator values in the logs | [`01`](docs/outputs/01-frontend.txt), [`18`](docs/outputs/18-html-after.txt), [`29`](docs/outputs/29-helm-upgrade-check.txt), screenshots 01 and 02 |
 | 13 | Upgrade the Python image | Rolling update | ✅ 1.0 → 2.0 with no failed request | [`19`](docs/outputs/19-rolling-pods.txt)–[`22`](docs/outputs/22-message-v2.txt), screenshots 10 and 11 |
 | 14 | Deploy with Helm | All resources installed | ✅ | [`26`](docs/outputs/26-helm-install.txt), screenshot 12 |
 | 15 | Upgrade with Helm | Configuration applied | ✅ revision 2, `interval=5.0` | [`28`](docs/outputs/28-helm-upgrade.txt), [`29`](docs/outputs/29-helm-upgrade-check.txt), screenshots 13 and 14 |
@@ -379,6 +379,9 @@ Note on [`23-images.txt`](docs/outputs/23-images.txt): it was captured right aft
 
 **04 – High load: HPA `323%/50%` with 5 replicas (the maximum), backends at 393–472m CPU, load generator at 2m, `kubectl top nodes`**
 ![04](docs/screenshots/04-hpa-high-load-5-replicas.png)
+
+**04b – Scale-up process (Helm release, high load set with `helm upgrade --set`): 2 replicas → 4 → 5 within 30 seconds, never above 5**
+![04b](docs/screenshots/04b-hpa-scale-up-watch.png)
 
 **05 – Scale down, first phase: the CPU drops from 363% to a few percent while the HPA keeps 5 replicas for the stabilization window**
 ![05](docs/screenshots/05-hpa-scale-down-cpu-drop.png)
